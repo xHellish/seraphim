@@ -36,6 +36,42 @@ Por defecto la app usa `http://10.0.2.2:3000`, que es el `localhost` del PC vist
 
 o cámbiala en `gradle.properties`. Solo se permite HTTP (sin TLS) hacia `10.0.2.2` y `localhost`.
 
+## Compilar en GitHub Actions (sin Android SDK local)
+
+El workflow `.github/workflows/android.yml` corre en cada push a la rama `android` que toque `android/` (o a mano desde la pestaña **Actions > Android APK > Run workflow**). Ejecuta los tests, compila el APK debug y lo sube como artifact: entra a la ejecución en **Actions** y descarga `seraphim-vision-debug-N` (dura 30 días). Todo cabe en los minutos gratis de GitHub Actions.
+
+Cada APK lleva `versionCode` = número de ejecución, así que instala encima del anterior.
+
+### Configuración opcional
+
+En **Settings > Secrets and variables > Actions** del repo:
+
+| Nombre | Tipo | Para qué |
+|---|---|---|
+| `SERAPHIM_BASE_URL` | Variable | URL del backend en Render (`https://….onrender.com`). Sin ella el APK apunta a `10.0.2.2`, que solo sirve en el emulador. |
+| `ANDROID_DEBUG_KEYSTORE_BASE64` | Secret | Firma fija para el APK. Sin ella cada compilación usa una clave nueva y Android no deja actualizar: hay que desinstalar antes. Se genera una vez con `keytool -genkeypair -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"` y se guarda `base64 -w0 debug.keystore`. |
+
+### Firebase App Distribution (notificación en el celular)
+
+El paso está en el workflow pero no se ejecuta hasta que existan los dos secrets de abajo. Firebase App Distribution es gratis (plan Spark, sin tarjeta). El proyecto de Firebase lo creas tú:
+
+1. En [console.firebase.google.com](https://console.firebase.google.com) crea un proyecto (sin Google Analytics si no lo quieres).
+2. Agrega una app **Android** con el paquete `app.seraphimvision`. No hace falta descargar `google-services.json`: la app no usa el SDK de Firebase.
+3. En **App Distribution**, acepta los términos. En **Testers & Groups** agrega tu correo.
+4. Copia el **App ID** (Configuración del proyecto > General, tiene la forma `1:123…:android:abc…`).
+5. En [Google Cloud Console](https://console.cloud.google.com/iam-admin/serviceaccounts) del mismo proyecto crea una cuenta de servicio con el rol **Firebase App Distribution Admin** y descarga una clave JSON.
+6. En GitHub agrega:
+
+| Nombre | Tipo | Valor |
+|---|---|---|
+| `FIREBASE_APP_ID` | Secret | El App ID del paso 4 |
+| `FIREBASE_SERVICE_ACCOUNT` | Secret | El contenido completo del JSON del paso 5 |
+| `FIREBASE_TESTERS` | Variable (opcional) | Correos separados por comas que reciben cada versión, p. ej. el tuyo |
+
+7. En el celular instala **Firebase App Tester** (llega por la invitación de correo de App Distribution) e inicia sesión con ese correo. Cada push a `android` te enviará una notificación con la versión nueva.
+
+Conviene configurar también `ANDROID_DEBUG_KEYSTORE_BASE64`; si no, App Tester no puede instalar una versión encima de otra.
+
 ## Pruebas
 
 ```bash

@@ -5,6 +5,8 @@ plugins {
 }
 
 val seraphimBaseUrl: String = (project.findProperty("seraphimBaseUrl") as String?) ?: "http://10.0.2.2:3000"
+// En CI se pasa el número de ejecución para que cada APK sea una actualización del anterior
+val seraphimVersionCode: Int = (project.findProperty("versionCode") as String?)?.toInt() ?: 1
 
 android {
     namespace = "app.seraphimvision"
@@ -14,7 +16,7 @@ android {
         applicationId = "app.seraphimvision"
         minSdk = 29
         targetSdk = 35
-        versionCode = 1
+        versionCode = seraphimVersionCode
         versionName = "0.1.0"
         buildConfigField("String", "BASE_URL", "\"${seraphimBaseUrl.trimEnd('/')}\"")
     }

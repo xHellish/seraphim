@@ -1,0 +1,90 @@
+# =============================================
+# App Android: compila el APK debug en la nube en cada push a la rama android
+# y lo sube como artifact. Si existen los secrets de Firebase, además lo envía
+# a Firebase App Distribution (llega como notificación en App Tester).
+# Ver android/README.md, sección "Compilar en GitHub Actions".
+# ---------------------------------------------
+name: Android APK
+
+on:
+  push:
+    branches: [android]
+    paths:
+      - "android/**"
+      - ".github/workflows/android.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: android
+    env:
+      # Los secrets no se pueden leer en un "if"; se pasan a variables de entorno
+      FIREBASE_APP_ID: ${{ secrets.FIREBASE_APP_ID }}
+      FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+      ANDROID_DEBUG_KEYSTORE_BASE64: ${{ secrets.ANDROID_DEBUG_KEYSTORE_BASE64 }}
+      # URL del backend en Render (variable del repo, no secreta); vacía = valor de gradle.properties
+      SERAPHIM_BASE_URL: ${{ vars.SERAPHIM_BASE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      # Misma firma en todas las compilaciones: sin esto, cada APK trae una clave
+      # debug nueva y el teléfono no deja instalarlo encima del anterior
+      - name: Restore debug keystore
+        if: env.ANDROID_DEBUG_KEYSTORE_BASE64 != ''
+        run: |
+          mkdir -p ~/.android
+          echo "$ANDROID_DEBUG_KEYSTORE_BASE64" | base64 --decode > ~/.android/debug.keystore
+
+      - name: Unit tests
+        run: ./gradlew --no-daemon testDebugUnitTest
+
+      - name: Build debug APK
+        run: |
+          args="-PversionCode=${{ github.run_number }}"
+          if [ -n "$SERAPHIM_BASE_URL" ]; then args="$args -PseraphimBaseUrl=$SERAPHIM_BASE_URL"; fi
+          ./gradlew --no-daemon assembleDebug $args
+          mv app/build/outputs/apk/debug/app-debug.apk "app/build/outputs/apk/debug/seraphim-vision-${{ github.run_number }}.apk"
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: seraphim-vision-debug-${{ github.run_number }}
+          path: android/app/build/outputs/apk/debug/*.apk
+          retention-days: 30
+
+      # Desactivado hasta que existan FIREBASE_APP_ID y FIREBASE_SERVICE_ACCOUNT
+      - name: Send to Firebase App Distribution
+        if: env.FIREBASE_APP_ID != '' && env.FIREBASE_SERVICE_ACCOUNT != ''
+        env:
+          FIREBASE_TESTERS: ${{ vars.FIREBASE_TESTERS }}
+        run: |
+          credentials="$RUNNER_TEMP/firebase-service-account.json"
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$credentials"
+          export GOOGLE_APPLICATION_CREDENTIALS="$credentials"
+          notes="$(git log -1 --pretty=%s) ($(git rev-parse --short HEAD))"
+          testers_args=()
+          if [ -n "$FIREBASE_TESTERS" ]; then testers_args=(--testers "$FIREBASE_TESTERS"); fi
+          npx --yes firebase-tools@latest appdistribution:distribute \
+            app/build/outputs/apk/debug/seraphim-vision-${{ github.run_number }}.apk \
+            --app "$FIREBASE_APP_ID" \
+            --release-notes "$notes" \
+            "${testers_args[@]}"
+          rm -f "$credentials"
