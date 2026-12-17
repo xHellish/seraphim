@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tagline">Search free books, papers and PDFs</string>
+    <string name="search_hint">What do you want to read?</string>
+    <string name="search">Search</string>
+    <string name="more_options">More options</string>
+    <string name="app_language">App language</string>
+
+    <string name="nav_home">Home</string>
+    <string name="nav_saved">Saved</string>
+    <string name="nav_history">History</string>
+
+    <string name="type_all">All</string>
+    <string name="type_books">Books</string>
+    <string name="type_papers">Papers</string>
+    <string name="type_web">Web</string>
+
+    <string name="text_language">Text language</string>
+    <string name="text_lang_any">Any</string>
+    <string name="text_lang_en">English</string>
+    <string name="text_lang_es">Spanish</string>
+    <string name="text_lang_fr">French</string>
+    <string name="text_lang_de">German</string>
+    <string name="text_lang_pt">Portuguese</string>
+    <string name="text_lang_it">Italian</string>
+
+    <string name="results_title">Results</string>
+    <string name="results_count">%1$d PDFs</string>
+    <string name="searching">Searching PDFs…</string>
+    <string name="no_results">No PDFs found. Try other words or another tab.</string>
+    <string name="load_more">Load more</string>
+    <string name="engines_down">Not responding: %1$s</string>
+    <string name="retry">Retry</string>
+    <string name="back">Back</string>
+    <string name="save">Save</string>
+    <string name="unsave">Remove from saved</string>
+
+    <string name="opening_pdf">Opening PDF…</string>
+    <string name="page_of">Page %1$d of %2$d</string>
+    <string name="download">Download</string>
+    <string name="audiobook">Audiobook</string>
+    <string name="downloaded">Saved to Downloads: %1$s</string>
+    <string name="download_failed">Download failed: %1$s</string>
+    <string name="open_in_browser">Open in browser</string>
+
+    <string name="player_title">Audiobook</string>
+    <string name="preparing_audio">Extracting text from the PDF…</string>
+    <string name="no_text">This PDF has no readable text (it may be a scan).</string>
+    <string name="tts_unavailable">No text-to-speech engine is available on this device.</string>
+    <string name="play">Play</string>
+    <string name="pause">Pause</string>
+    <string name="previous">Previous</string>
+    <string name="next">Next</string>
+    <string name="speed">Speed</string>
+    <string name="fragment_of">Part %1$d of %2$d</string>
+
+    <string name="saved_empty">Nothing saved yet. Tap a result\'s bookmark to save it.</string>
+    <string name="history_empty">Your history is empty.</string>
+    <string name="history_searches">Searches</string>
+    <string name="history_opened">Opened PDFs</string>
+    <string name="clear">Clear</string>
+
+    <string name="error_network">Could not reach the server.</string>
+    <string name="error_server">Server error (%1$d): %2$s</string>
+</resources>

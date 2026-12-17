@@ -73,6 +73,7 @@ searxng/settings.yml   SearXNG configuration (JSON output, unused engines remove
 Dockerfile             Official SearXNG image + Node binary
 docker/start.sh        Starts SearXNG (internal) and then the Node server
 render.yaml            Render Blueprint (free Docker web service)
+android/               Android app (Kotlin + Jetpack Compose) that uses this backend, see android/README.md
 ```
 
 See `Documentation.md` for architecture and technical decisions.

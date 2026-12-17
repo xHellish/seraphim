@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Seraphim Vision</string>
+    <string name="tagline">Busca libros, papers y PDFs libres</string>
+    <string name="search_hint">¿Qué quieres leer?</string>
+    <string name="search">Buscar</string>
+    <string name="more_options">Más opciones</string>
+    <string name="app_language">Idioma de la app</string>
+    <string name="lang_es" translatable="false">Español</string>
+    <string name="lang_en" translatable="false">English</string>
+
+    <string name="nav_home">Inicio</string>
+    <string name="nav_saved">Guardados</string>
+    <string name="nav_history">Historial</string>
+
+    <string name="type_all">Todo</string>
+    <string name="type_books">Libros</string>
+    <string name="type_papers">Papers</string>
+    <string name="type_web">Web</string>
+
+    <string name="text_language">Idioma de los textos</string>
+    <string name="text_lang_any">Cualquiera</string>
+    <string name="text_lang_en">Inglés</string>
+    <string name="text_lang_es">Español</string>
+    <string name="text_lang_fr">Francés</string>
+    <string name="text_lang_de">Alemán</string>
+    <string name="text_lang_pt">Portugués</string>
+    <string name="text_lang_it">Italiano</string>
+
+    <string name="source_web" translatable="false">Web</string>
+    <string name="source_archive" translatable="false">Internet Archive</string>
+    <string name="source_arxiv" translatable="false">arXiv</string>
+
+    <string name="results_title">Resultados</string>
+    <string name="results_count">%1$d PDFs</string>
+    <string name="searching">Buscando PDFs…</string>
+    <string name="no_results">No se encontraron PDFs. Prueba otras palabras u otra pestaña.</string>
+    <string name="load_more">Cargar más</string>
+    <string name="engines_down">Sin respuesta: %1$s</string>
+    <string name="retry">Reintentar</string>
+    <string name="back">Atrás</string>
+    <string name="save">Guardar</string>
+    <string name="unsave">Quitar de guardados</string>
+
+    <string name="opening_pdf">Abriendo PDF…</string>
+    <string name="page_of">Página %1$d de %2$d</string>
+    <string name="download">Descargar</string>
+    <string name="audiobook">Audiolibro</string>
+    <string name="downloaded">Guardado en Descargas: %1$s</string>
+    <string name="download_failed">No se pudo descargar: %1$s</string>
+    <string name="open_in_browser">Abrir en el navegador</string>
+
+    <string name="player_title">Audiolibro</string>
+    <string name="preparing_audio">Extrayendo el texto del PDF…</string>
+    <string name="no_text">Este PDF no tiene texto legible (puede ser un escaneo).</string>
+    <string name="tts_unavailable">No hay un motor de texto a voz disponible en el dispositivo.</string>
+    <string name="play">Reproducir</string>
+    <string name="pause">Pausa</string>
+    <string name="previous">Anterior</string>
+    <string name="next">Siguiente</string>
+    <string name="speed">Velocidad</string>
+    <string name="fragment_of">Fragmento %1$d de %2$d</string>
+
+    <string name="saved_empty">Aún no guardaste ningún texto. Toca el marcador de un resultado para guardarlo.</string>
+    <string name="history_empty">Tu historial está vacío.</string>
+    <string name="history_searches">Búsquedas</string>
+    <string name="history_opened">PDFs abiertos</string>
+    <string name="clear">Borrar</string>
+
+    <string name="error_network">No se pudo conectar con el servidor.</string>
+    <string name="error_server">Error del servidor (%1$d): %2$s</string>
+</resources>
