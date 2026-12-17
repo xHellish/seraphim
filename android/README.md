@@ -48,7 +48,7 @@ En **Settings > Secrets and variables > Actions** del repo:
 
 | Nombre | Tipo | Para qué |
 |---|---|---|
-| `SERAPHIM_BASE_URL` | Variable | URL del backend en Render (`https://….onrender.com`). Sin ella el APK apunta a `10.0.2.2`, que solo sirve en el emulador. |
+| `SERAPHIM_BASE_URL` | Variable | Otra URL de backend. Sin ella el APK de Actions usa `https://seraphim-vision.onrender.com`. |
 | `ANDROID_DEBUG_KEYSTORE_BASE64` | Secret | Firma fija para el APK. Sin ella cada compilación usa una clave nueva y Android no deja actualizar: hay que desinstalar antes. Se genera una vez con `keytool -genkeypair -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"` y se guarda `base64 -w0 debug.keystore`. |
 
 ### Firebase App Distribution (notificación en el celular)
