@@ -38,7 +38,10 @@ o cámbiala en `gradle.properties`. Solo se permite HTTP (sin TLS) hacia `10.0.2
 
 ## Compilar en GitHub Actions (sin Android SDK local)
 
-El workflow `.github/workflows/android.yml` corre en cada push a la rama `android` que toque `android/` (o a mano desde la pestaña **Actions > Android APK > Run workflow**). Ejecuta los tests, compila el APK debug y lo sube como artifact: entra a la ejecución en **Actions** y descarga `seraphim-vision-debug-N` (dura 30 días). Todo cabe en los minutos gratis de GitHub Actions.
+El workflow `.github/workflows/android.yml` corre en cada push a la rama `android` que toque `android/` (o a mano desde la pestaña **Actions > Android APK > Run workflow**). Ejecuta los tests, compila el APK debug, lo sube como artifact (`seraphim-vision-debug-N`, dura 30 días) y lo publica en el Release `android-latest`. Desde el celular, este link descarga siempre el último APK, sin zip ni sesión de GitHub:
+
+https://github.com/xHellish/seraphim/releases/download/android-latest/seraphim-vision.apk
+ Todo cabe en los minutos gratis de GitHub Actions.
 
 Cada APK lleva `versionCode` = número de ejecución, así que instala encima del anterior.
 
